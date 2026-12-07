@@ -1,0 +1,45 @@
+name: Preparar site Elo
+on:
+  push:
+    paths:
+      - '.github/workflows/importar-projeto.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Conferir e organizar os arquivos
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile, stat
+          archive = Path('Elo-GitHub-Pages.zip')
+          if archive.exists():
+              expected = '586b6ce6e1ceee38607aad8ac55d094c8ff6bfcc6b8e9a1fb38c4a25db56eb83'
+              assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected, 'Pacote diferente do verificado'
+              with zipfile.ZipFile(archive) as bundle:
+                  assert len(bundle.infolist()) == 12
+                  for info in bundle.infolist():
+                      path = Path(info.filename)
+                      assert not path.is_absolute() and '..' not in path.parts and '.git' not in path.parts
+                      assert not stat.S_ISLNK(info.external_attr >> 16)
+                  bundle.extractall('.')
+              archive.unlink()
+              print('12 arquivos do projeto organizados e verificados.')
+          else:
+              print('O projeto completo já foi importado.')
+          PY
+      - name: Salvar arquivos públicos do site no repositório
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -m 'Importar arquivos públicos do site do Elo Finanças'
+          git push
