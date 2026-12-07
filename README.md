@@ -13,3 +13,9 @@ Os registros permanecem na API do aplicativo original, sincronizados entre os do
 O GitHub Pages usa o fluxo Publicar Elo no GitHub Pages, em .github/workflows/publicar.yml. Ele prepara somente os arquivos da interface e publica o diretório _site pelas ações oficiais do GitHub. A interface precisa de internet para consultar e salvar as contas.
 
 As atualizações da interface são geradas pelo comando npm run build:pages no projeto privado e copiadas para este repositório. Nunca coloque dados financeiros, backups do orçamento ou a chave do casal nos arquivos públicos.
+
+## Uso no celular
+
+Os formulários usam uma coluna e rolagem interna, com título e botões sempre visíveis. Contas e projeções aparecem em cartões com valores, responsável e vencimento. O menu inferior abre as contas e os gráficos; a conta fixa mensal continua disponível no lançamento.
+
+Depois de uma atualização, feche e abra o app ou atualize a página para carregar a nova interface. O orçamento permanece na mesma API e não é incluído na cópia pública.
