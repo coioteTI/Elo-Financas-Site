@@ -10,6 +10,6 @@ Os registros permanecem na API do aplicativo original, sincronizados entre os do
 
 ## Publicação
 
-O GitHub Pages publica a branch main, pasta raiz. O arquivo .nojekyll preserva a distribuição estática. A interface precisa de internet para consultar e salvar as contas.
+O GitHub Pages usa o fluxo Publicar Elo no GitHub Pages, em .github/workflows/publicar.yml. Ele prepara somente os arquivos da interface e publica o diretório _site pelas ações oficiais do GitHub. A interface precisa de internet para consultar e salvar as contas.
 
 As atualizações da interface são geradas pelo comando npm run build:pages no projeto privado e copiadas para este repositório. Nunca coloque dados financeiros, backups do orçamento ou a chave do casal nos arquivos públicos.
