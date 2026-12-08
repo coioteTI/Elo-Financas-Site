@@ -19,3 +19,9 @@ As atualizações da interface são geradas pelo comando npm run build:pages no 
 Os formulários usam uma coluna e rolagem interna, com título e botões sempre visíveis. Contas e projeções aparecem em cartões com valores, responsável e vencimento. O menu inferior abre as contas e os gráficos; a conta fixa mensal continua disponível no lançamento.
 
 Depois de uma atualização, feche e abra o app ou atualize a página para carregar a nova interface. O orçamento permanece na mesma API e não é incluído na cópia pública.
+
+## Surpresas e perfis
+
+A área Surpresas permite guardar presentes e passeios de uma pessoa para a outra. Valor, título, local, data e observações ficam cifrados no navegador e só são revelados com a senha criada para aquela surpresa. A mesma senha é exigida para editar ou excluir; ela não é enviada à API e não pode ser recuperada. Surpresas não entram nos totais, gráficos ou CSV do orçamento.
+
+Em Configurações → Personalização, cada pessoa pode escolher, trocar ou remover sua foto. A imagem é reduzida no aparelho antes de salvar e sincronizada no espaço do casal. Nenhuma foto, senha ou detalhe de surpresa faz parte deste repositório público.
