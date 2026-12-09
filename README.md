@@ -25,3 +25,13 @@ Depois de uma atualização, feche e abra o app ou atualize a página para carre
 A área Surpresas permite guardar presentes e passeios de uma pessoa para a outra. Valor, título, local, data e observações ficam cifrados no navegador e só são revelados com a senha criada para aquela surpresa. A mesma senha é exigida para editar ou excluir; ela não é enviada à API e não pode ser recuperada. Surpresas não entram nos totais, gráficos ou CSV do orçamento.
 
 Em Configurações → Personalização, cada pessoa pode escolher, trocar ou remover sua foto. A imagem é reduzida no aparelho antes de salvar e sincronizada no espaço do casal. Nenhuma foto, senha ou detalhe de surpresa faz parte deste repositório público.
+
+## Cartões de crédito, débito e VR — versão 11
+
+Em Cartões → Novo cartão, escolha Crédito, Débito ou VR / Vale-refeição. Os campos se adaptam à função: crédito possui fatura, fechamento e parcelas; débito usa a data do pagamento; VR possui saldo inicial, recargas, compras e histórico com edição. O saldo do benefício fica separado do orçamento em dinheiro e dos gráficos financeiros. Os cartões antigos continuam como crédito.
+
+## Lembretes no celular
+
+Em Configurações, ative as notificações em cada aparelho. O app permite lembrar vencimentos de contas, vencimentos de faturas e fechamento do crédito, com antecipação e sem repetir avisos já enviados. Contas pagas não geram novos lembretes. Débito e VR não geram faturas. No iPhone, use o app adicionado à Tela de Início pelo Safari.
+
+Esta distribuição corresponde à versão 11 do aplicativo original. Atualize a página ou reabra o app para carregar a interface atualizada.
