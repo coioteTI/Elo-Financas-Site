@@ -19,7 +19,7 @@ jobs:
           import hashlib, zipfile, stat, shutil
           archive = Path('Elo-GitHub-Pages.zip')
           if archive.exists():
-              expected = '6f5bcc774c0f978b65c0e34d959791cbe77f0ffd70b2a8addac038b3e052171a'
+              expected = 'f42cd83bddd111aadf9ff30c5d4c19fe9a7a93123acce3f98fdbcce9ff5dcaf9'
               assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected, 'Pacote diferente do verificado'
               with zipfile.ZipFile(archive) as bundle:
                   assert len(bundle.infolist()) == 12
