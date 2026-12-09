@@ -16,3 +16,23 @@ self.addEventListener('fetch',event=>{
   event.respondWith(caches.match(path).then(response=>response||fetch(request)));
  }
 });
+self.addEventListener('push',event=>{
+ event.waitUntil((async()=>{
+  let data={};try{data=event.data?event.data.json():{};}catch{}
+  const title=typeof data.title==='string'?data.title.slice(0,120):'Lembrete do Elo';
+  const body=typeof data.body==='string'?data.body.slice(0,700):'Abra o Elo para conferir os lembretes de vocês.';
+  let url=new URL(BASE+'?view=reminders',self.location.origin);
+  try{const candidate=new URL(data.url);if(candidate.origin===self.location.origin&&candidate.pathname===BASE&&!candidate.hash)url=candidate;}catch{}
+  await self.registration.showNotification(title,{body,tag:typeof data.tag==='string'?data.tag.slice(0,250):'elo-reminder',icon:BASE+'icons/elo-192.png',badge:BASE+'icons/elo-192.png',data:{url:url.href},renotify:false});
+ })());
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ event.waitUntil((async()=>{
+  let url=new URL(BASE+'?view=reminders',self.location.origin);
+  try{const candidate=new URL(event.notification.data.url);if(candidate.origin===self.location.origin&&candidate.pathname===BASE&&!candidate.hash)url=candidate;}catch{}
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  for(const client of windows){if(new URL(client.url).origin===url.origin&&new URL(client.url).pathname===BASE){await client.navigate(url.href);await client.focus();return;}}
+  await self.clients.openWindow(url.href);
+ })());
+});
